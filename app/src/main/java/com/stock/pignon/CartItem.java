@@ -15,6 +15,7 @@ public class CartItem {
         this.minPrice = minPrice;
         this.maxPrice = maxPrice;
         this.quantity = quantity;
+        this.weight = 0;
         this.imageFile = imageFile;
     }
     // Getter
