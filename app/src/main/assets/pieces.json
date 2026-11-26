@@ -1,6 +1,6 @@
 {
   "globalItems": [
-    {"name": "Visserie classique", "minPrice": 0, "maxPrice": 1, "image": "visserie"}
+    {"name": "Visserie classique", "minPrice": 0, "maxPrice": 1,"weight" : 0, "image": "visserie"}
   ],
   "categories": [
     {
@@ -8,11 +8,11 @@
       "bgColor": "#FF0000",
       "textColor": "#000000",
       "items": [
-        {"name": "Vélo", "minPrice": 20, "maxPrice": 40, "image": "velo"},
-        {"name": "Cadre", "minPrice": 20, "maxPrice": 40, "image": "cadre"},
-        {"name": "Selle", "minPrice": 1, "maxPrice": 7, "image": "selle"},
-        {"name": "Tige de selle", "minPrice": 1, "maxPrice": 10, "image": "tige_selle"},
-        {"name": "Collier de selle", "minPrice": 1, "maxPrice": 4, "image": "collier_selle"}
+        {"name": "Vélo", "minPrice": 20, "maxPrice": 40,"weight": 30, "image": "velo"},
+        {"name": "Cadre", "minPrice": 20, "maxPrice": 40,"weight": 30, "image": "cadre"},
+        {"name": "Selle", "minPrice": 1, "maxPrice": 7,"weight": 30, "image": "selle"},
+        {"name": "Tige de selle", "minPrice": 1, "maxPrice": 10,"weight": 30, "image": "tige_selle"},
+        {"name": "Collier de selle", "minPrice": 1, "maxPrice": 4,"weight": 30, "image": "collier_selle"}
       ]
     },
     {
