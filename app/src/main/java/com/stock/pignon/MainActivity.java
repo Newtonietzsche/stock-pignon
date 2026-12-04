@@ -4,6 +4,7 @@ package com.stock.pignon;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -122,6 +123,8 @@ public class MainActivity extends AppCompatActivity {
         if (btnValidate != null) {
             btnValidate.setOnClickListener(v -> CartActionHelper.validateCart(cartList, this));
         }
+        Stats test = new Stats(DataLoader.getGlobalItems(),DataLoader.getCategories());
+        test.AddAllWeightFromJson();
     }
 
     @Override

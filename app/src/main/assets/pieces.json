@@ -20,8 +20,8 @@
       "bgColor": "#CC00FF",
       "textColor": "#000000",
       "items": [
-        {"name": "Fourche", "minPrice": 10, "maxPrice": 20, "image": "fourche"},
-        {"name": "Fourche suspendue", "minPrice": 10, "maxPrice": 20, "image": "fourche_suspendue"},
+        {"name": "Fourche", "minPrice": 10, "maxPrice": 20,"weight": 25, "image": "fourche"},
+        {"name": "Fourche suspendue", "minPrice": 10, "maxPrice": 20,"weight": 30, "image": "fourche_suspendue"},
         {"name": "Roulement direction", "minPrice": 1, "maxPrice": 8, "image": "roulement_direction"},
         {"name": "Jeu de direction", "minPrice": 1, "maxPrice": 8, "image": "jeu_direction"},
         {"name": "Potence headset", "minPrice": 2, "maxPrice": 8, "image": "potence_headset"},
