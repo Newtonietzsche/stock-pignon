@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -33,23 +34,13 @@ public class Stats {
     this.CachedCategory=CachedCategory;
     }
 
-    private static class StockItem {
+    public static class StockItem {
         String date;
         String name;
         int qty;
     }
 
-
-    public void AddWeight(int weight)
-    {
-        this.totalWeight+=weight;
-    }
-
-    public void AddWeight(String ObjectName,int Quantity)
-    {
-
-    }
-    public void AddAllWeightFromJson()
+    public void ReadStockJson()
     {
         File dir = new File(Environment.getExternalStorageDirectory(), EXTERNAL_DIR);
         File jsonFile = new File(dir, STOCK_FILE);
@@ -68,25 +59,61 @@ public class Stats {
             // Internal class needed for Gson
             if (wrapper != null)
             {
-                for(int i=0; i< wrapper.length;i++)
-                {
-                    cachedStock.add(wrapper[i]);
-                }
+                cachedStock.addAll(Arrays.asList(wrapper));
             }
 
 
-    } catch (java.io.FileNotFoundException e) {
-        Log.e(TAG, "Can't find file", e);
-    } catch (java.io.IOException e) {
-        Log.e(TAG, "Read error (I/O)", e);
-    } catch (Exception e) {
-        Log.e(TAG, "Parsing JSON error", e);
+        } catch (java.io.FileNotFoundException e) {
+            Log.e(TAG, "Can't find file", e);
+        } catch (java.io.IOException e) {
+            Log.e(TAG, "Read error (I/O)", e);
+        } catch (Exception e) {
+            Log.e(TAG, "Parsing JSON error", e);
+        }
     }
-    boolean itemFound;
-    for (StockItem item : cachedStock)
+
+    public void AddWeight(int weight)
     {
+        this.totalWeight+=weight;
+    }
+
+    public void AddWeight(String ObjectName,int Quantity)
+    {
+
+        Log.e(TAG, "name : " + ObjectName + " " +Quantity);
+
+        for (Item it :  CachedGlobals )
+        {
+            if (Objects.equals(ObjectName, it.getName()))
+            {
+                Log.e(TAG, "Item found : " + it.getName() );
+                Log.e(TAG, "Item weight :" + it.getWeight());
+                this.totalWeight+=it.getWeight()*Quantity;
+                return;
+            }
+        }
+        for(Category cat :CachedCategory)
+        {
+            for(Item it : cat.getItems())
+            {
+                if (Objects.equals(ObjectName, it.getName()))
+                {
+                    Log.e(TAG, "Item found : " + it.getName() );
+                    Log.e(TAG, "Item weight :" + it.getWeight());
+                    this.totalWeight+=it.getWeight()*Quantity;
+                    return;
+                }
+            }
+        }
+        Log.e(TAG, "Item not found !!");
+        Log.e(TAG, "Total Weight Now : "+this.totalWeight);
+    }
+
+    public void AddWeight(StockItem item)
+    {
+
         Log.e(TAG, "name : " + item.name + " " +item.qty);
-        itemFound= false;
+
         for (Item it :  CachedGlobals )
         {
             if (Objects.equals(item.name, it.getName()))
@@ -94,8 +121,8 @@ public class Stats {
                 Log.e(TAG, "Item found : " + it.getName() );
                 Log.e(TAG, "Item weight :" + it.getWeight());
                 this.totalWeight+=it.getWeight()*item.qty;
-                itemFound=true;
-                break;
+
+                return;
             }
         }
         for(Category cat :CachedCategory)
@@ -107,38 +134,23 @@ public class Stats {
                     Log.e(TAG, "Item found : " + it.getName() );
                     Log.e(TAG, "Item weight :" + it.getWeight());
                     this.totalWeight+=it.getWeight()*item.qty;
-                    itemFound=true;
-                    break;
+
+                    return;
                 }
             }
         }
-        if (!itemFound)
-        {
             Log.e(TAG, "Item not found !!");
-            itemFound=false;
-        }
+    }
+    public void AddAllWeightFromJson()
+    {
+        ReadStockJson();
+
+    for (StockItem item : cachedStock)
+    {
+        AddWeight(item);
+    }
         Log.e(TAG, "Total Weight : "+this.totalWeight);
-
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-             // on récupère le nom de la picèe
-             // on cherche le poids dans la pièce.json associé.
-
-
-    }
-
 }
 
 
