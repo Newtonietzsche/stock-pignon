@@ -3,6 +3,7 @@ package com.stock.pignon;
 
 import android.os.Environment;
 import android.util.Log;
+import android.widget.TextView;
 
 import com.google.gson.Gson;
 
@@ -15,6 +16,11 @@ import java.util.List;
 import java.util.Objects;
 
 
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.TextView;
+import java.util.Locale;
+
 public class Stats {
     private int totalWeight = 0;
     private static final String TAG = "WeigthStats"; // For readable logs
@@ -26,12 +32,15 @@ public class Stats {
     private static List<StockItem> cachedStock = new ArrayList<>();
     private List<Item> CachedGlobals;
     private List<Category> CachedCategory;
+    private TextView weightDisplay;        // peut être null
+    private final Handler uiHandler = new Handler(Looper.getMainLooper());
 
 
-    public  Stats(List<Item> getCachedGlobals, List<Category> CachedCategory)
+    public  Stats(List<Item> getCachedGlobals, List<Category> CachedCategory,TextView weightDisplay)
     {
     this.CachedGlobals=getCachedGlobals;
     this.CachedCategory=CachedCategory;
+    this.weightDisplay=weightDisplay;
     }
 
     public static class StockItem {
@@ -40,6 +49,23 @@ public class Stats {
         int qty;
     }
 
+    public int getTotalWeight()
+    {
+        return totalWeight;
+    }
+
+    public void updateUI()
+    {
+        String text ="Poids total réutilisé en  2026 :" + this.getTotalWeight() /10+ " kg";
+        uiHandler.post(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                weightDisplay.setText(text);
+            }
+    });
+    }
     public void ReadStockJson()
     {
         File dir = new File(Environment.getExternalStorageDirectory(), EXTERNAL_DIR);
@@ -75,12 +101,13 @@ public class Stats {
     public void AddWeight(int weight)
     {
         this.totalWeight+=weight;
+        updateUI();
     }
 
     public void AddWeight(String ObjectName,int Quantity)
     {
 
-        Log.e(TAG, "name : " + ObjectName + " " +Quantity);
+        Log.e(TAG, "Adding Weight Name Quantity name : " + ObjectName + " " +Quantity);
 
         for (Item it :  CachedGlobals )
         {
@@ -89,6 +116,7 @@ public class Stats {
                 Log.e(TAG, "Item found : " + it.getName() );
                 Log.e(TAG, "Item weight :" + it.getWeight());
                 this.totalWeight+=it.getWeight()*Quantity;
+                updateUI();
                 return;
             }
         }
@@ -101,12 +129,14 @@ public class Stats {
                     Log.e(TAG, "Item found : " + it.getName() );
                     Log.e(TAG, "Item weight :" + it.getWeight());
                     this.totalWeight+=it.getWeight()*Quantity;
+                    updateUI();
                     return;
                 }
             }
         }
         Log.e(TAG, "Item not found !!");
         Log.e(TAG, "Total Weight Now : "+this.totalWeight);
+
     }
 
     public void AddWeight(StockItem item)
@@ -121,7 +151,7 @@ public class Stats {
                 Log.e(TAG, "Item found : " + it.getName() );
                 Log.e(TAG, "Item weight :" + it.getWeight());
                 this.totalWeight+=it.getWeight()*item.qty;
-
+                updateUI();
                 return;
             }
         }
@@ -134,12 +164,14 @@ public class Stats {
                     Log.e(TAG, "Item found : " + it.getName() );
                     Log.e(TAG, "Item weight :" + it.getWeight());
                     this.totalWeight+=it.getWeight()*item.qty;
-
+                    updateUI();
                     return;
                 }
             }
         }
             Log.e(TAG, "Item not found !!");
+
+       
     }
     public void AddAllWeightFromJson()
     {
@@ -150,7 +182,10 @@ public class Stats {
         AddWeight(item);
     }
         Log.e(TAG, "Total Weight : "+this.totalWeight);
+        updateUI();
     }
+
+
 }
 
 

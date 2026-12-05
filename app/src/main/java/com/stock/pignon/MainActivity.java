@@ -72,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
         setupCategoriesMenu();
         loadMainImage();
 
+
         // Initial cart visual sync
         CartViewHelper.updateCartView(cartList, this);
 
@@ -80,6 +81,12 @@ public class MainActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayShowHomeEnabled(true);
             getSupportActionBar().setTitle(" 🚲 Atelier du Pignon - Gestion du stock à prix libre");
         }
+
+        // Weight Statistics
+        TextView weightDisplay = findViewById(R.id.TotalWeightDisplay);
+        weightDisplay.bringToFront();
+        Stats weight = new Stats(DataLoader.getGlobalItems(),DataLoader.getCategories(),weightDisplay);
+        weight.AddAllWeightFromJson();
 
         // Get app version
         String versionName;
@@ -121,10 +128,11 @@ public class MainActivity extends AppCompatActivity {
         // Validate button (green)
         Button btnValidate = findViewById(R.id.validateCartBtn);
         if (btnValidate != null) {
-            btnValidate.setOnClickListener(v -> CartActionHelper.validateCart(cartList, this));
+            btnValidate.setOnClickListener(v -> CartActionHelper.validateCart(cartList, this,weight));
         }
-        Stats test = new Stats(DataLoader.getGlobalItems(),DataLoader.getCategories());
-        test.AddAllWeightFromJson();
+
+
+
     }
 
     @Override
