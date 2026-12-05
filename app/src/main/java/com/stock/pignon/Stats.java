@@ -56,7 +56,7 @@ public class Stats {
 
     public void updateUI()
     {
-        String text ="Poids total réutilisé en  2026 :" + this.getTotalWeight() /10+ " kg";
+        String text ="Poids total réutilisé en 2026 : " + this.getTotalWeight() / 1000+ ","+ this.getTotalWeight() % 1000 + " kg" ;
         uiHandler.post(new Runnable()
         {
             @Override
@@ -87,8 +87,6 @@ public class Stats {
             {
                 cachedStock.addAll(Arrays.asList(wrapper));
             }
-
-
         } catch (java.io.FileNotFoundException e) {
             Log.e(TAG, "Can't find file", e);
         } catch (java.io.IOException e) {
@@ -107,14 +105,12 @@ public class Stats {
     public void AddWeight(String ObjectName,int Quantity)
     {
 
-        Log.e(TAG, "Adding Weight Name Quantity name : " + ObjectName + " " +Quantity);
+        Log.e(TAG, "Adding Weight of " + ObjectName + ",  Quantity : " +Quantity);
 
         for (Item it :  CachedGlobals )
         {
             if (Objects.equals(ObjectName, it.getName()))
             {
-                Log.e(TAG, "Item found : " + it.getName() );
-                Log.e(TAG, "Item weight :" + it.getWeight());
                 this.totalWeight+=it.getWeight()*Quantity;
                 updateUI();
                 return;
@@ -126,8 +122,6 @@ public class Stats {
             {
                 if (Objects.equals(ObjectName, it.getName()))
                 {
-                    Log.e(TAG, "Item found : " + it.getName() );
-                    Log.e(TAG, "Item weight :" + it.getWeight());
                     this.totalWeight+=it.getWeight()*Quantity;
                     updateUI();
                     return;
@@ -136,20 +130,16 @@ public class Stats {
         }
         Log.e(TAG, "Item not found !!");
         Log.e(TAG, "Total Weight Now : "+this.totalWeight);
-
     }
 
     public void AddWeight(StockItem item)
     {
-
-        Log.e(TAG, "name : " + item.name + " " +item.qty);
+        Log.e(TAG, "Adding Weight of " + item.name + ",  Quantity : " + item.qty);
 
         for (Item it :  CachedGlobals )
         {
             if (Objects.equals(item.name, it.getName()))
             {
-                Log.e(TAG, "Item found : " + it.getName() );
-                Log.e(TAG, "Item weight :" + it.getWeight());
                 this.totalWeight+=it.getWeight()*item.qty;
                 updateUI();
                 return;
@@ -161,8 +151,6 @@ public class Stats {
             {
                 if (Objects.equals(item.name, it.getName()))
                 {
-                    Log.e(TAG, "Item found : " + it.getName() );
-                    Log.e(TAG, "Item weight :" + it.getWeight());
                     this.totalWeight+=it.getWeight()*item.qty;
                     updateUI();
                     return;
@@ -170,8 +158,6 @@ public class Stats {
             }
         }
             Log.e(TAG, "Item not found !!");
-
-       
     }
     public void AddAllWeightFromJson()
     {
@@ -184,8 +170,6 @@ public class Stats {
         Log.e(TAG, "Total Weight : "+this.totalWeight);
         updateUI();
     }
-
-
 }
 
 
