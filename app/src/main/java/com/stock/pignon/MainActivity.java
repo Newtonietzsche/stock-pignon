@@ -84,7 +84,6 @@ public class MainActivity extends AppCompatActivity {
 
         // Weight Statistics
         TextView weightDisplay = findViewById(R.id.TotalWeightDisplay);
-        weightDisplay.bringToFront();
         Stats weight = new Stats(DataLoader.getGlobalItems(),DataLoader.getCategories(),weightDisplay);
         weight.AddAllWeightFromJson();
 

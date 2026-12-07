@@ -56,7 +56,7 @@ public class Stats {
 
     public void updateUI()
     {
-        String text ="Poids total réutilisé en 2026 : " + this.getTotalWeight() / 1000+ ","+ this.getTotalWeight() % 1000 + " kg" ;
+        String text ="  Poids total réutilisé en 2026 : " + this.getTotalWeight() / 1000+ ","+ this.getTotalWeight() % 1000 /10 + " kg" ;
         uiHandler.post(new Runnable()
         {
             @Override
