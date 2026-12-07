@@ -32,7 +32,7 @@ public class Stats {
     private static List<StockItem> cachedStock = new ArrayList<>();
     private List<Item> CachedGlobals;
     private List<Category> CachedCategory;
-    private TextView weightDisplay;        // peut être null
+    private TextView weightDisplay;
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
 
 
@@ -164,9 +164,9 @@ public class Stats {
         ReadStockJson();
 
     for (StockItem item : cachedStock)
-    {
-        AddWeight(item);
-    }
+        {
+            AddWeight(item);
+        }
         Log.e(TAG, "Total Weight : "+this.totalWeight);
         updateUI();
     }
