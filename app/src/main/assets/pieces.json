@@ -147,8 +147,9 @@
         {"name": "Porte bagage", "minPrice": 2, "maxPrice": 10,"weight": 1000, "image": "porte_bagage"},
         {"name": "Porte bidon", "minPrice": 0, "maxPrice": 1,"weight": 60, "image": "porte_bidon"},
         {"name": "Pompe", "minPrice": 0, "maxPrice": 1,"weight": 140, "image": "pompe"},
-        {"name": "Panier", "minPrice": 0, "maxPrice": 1,"weight": 1000, "image": "panier"},
-        {"name": "Catadioptre", "minPrice": 0, "maxPrice": 1,"weight": 1000, "image": "catadioptre"},
+        {"name": "Panier", "minPrice": 5, "maxPrice": 10,"weight": 1000, "image": "panier"},
+        {"name": "Catadioptre", "minPrice": 0, "maxPrice": 1,"weight": 60, "image": "catadioptre"},
+        {"name": "dynamo_bouteille", "minPrice": 0, "maxPrice": 1,"weight": 150, "image": "dynamo_bouteille"},
         {"name": "Rétroviseur", "minPrice": 0, "maxPrice": 1,"weight": 100, "image": "retroviseur"}
       ]
     }
